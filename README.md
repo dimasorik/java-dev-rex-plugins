@@ -14,10 +14,42 @@ entries through Rex's [Lua configuration](https://www.superlogical.com/rex/docs/
 | [docker](plugins/docker/README.md) | From the command palette: build, rebuild or run a Dockerfile, or run one or more compose files together (`up`, `down`, `logs`, …), near the focused pane. List every container on the machine and stop or remove the ones you choose. |
 | [tabs](plugins/tabs/README.md) | *Go to Tab…*: a command palette picker of every tab in every session, by title, session or folder. |
 
+| Maven goal picker | Docker in the command palette |
+|---|---|
+| <img src="images/maven.png" width="330" alt="Goal picker: full build and tests, build without tests, install, unit tests only"> | <img src="images/docker.png" width="330" alt="Command palette with the actions Compose, Show Containers, Build / Run Image and Containers"> |
+
 ## Installation
 
-Rex has no plugin manager: its configuration is a Lua file that can `require` other files. Clone
-this repository and add its `plugins` directory to Lua's module path.
+### With Amber
+
+If you use the [Amber](https://github.com/rawnly/amber) plugin manager, add one line to
+`amber.setup` in your Rex configuration:
+
+```lua
+amber.setup({
+  plugins = {
+    { "dimasorik/java-dev-rex-plugins" },
+  },
+})
+```
+
+Then install:
+
+```sh
+rex config reload
+amber install dimasorik/java-dev-rex-plugins
+```
+
+This enables all three plugins. Use `opts` to configure one, or turn it off with `false`:
+
+```lua
+{ "dimasorik/java-dev-rex-plugins", opts = { maven = { key = "cmd+shift+b" }, docker = false } }
+```
+
+### Without a plugin manager
+
+Rex's configuration is a Lua file that can `require` other files. Clone this repository and add its
+`plugins` directory to Lua's module path.
 
 1. Clone the repository:
 
@@ -63,6 +95,8 @@ Each plugin's README, linked in the table above, lists its usage, options and tr
 
 ### Updating
 
+With Amber: `amber update dimasorik/java-dev-rex-plugins`. Otherwise:
+
 ```sh
 git -C ~/.config/rex/plugins/java-dev-rex-plugins pull
 rex config reload
@@ -70,14 +104,16 @@ rex config reload
 
 ### Removing
 
-Delete the plugin's `require(...)` line from `init.lua`, run `rex config reload`, and delete the
+With Amber, set the plugin to `false` in `opts`, or delete the spec and run `amber clean`. Otherwise,
+delete the plugin's `require(...)` line from `init.lua`, run `rex config reload`, and delete the
 clone when no plugin is left.
 
 ## Plugin conventions
 
 Every plugin in this repository:
 
-- lives in `plugins/<name>/`, with `init.lua` as its entry point and a `README.md`;
+- lives in `plugins/<name>/`, with `init.lua` as its entry point and a `README.md`, and is listed in
+  `lua/java-dev-rex-plugins/init.lua` for Amber users;
 - is enabled with `require("<name>").setup(opts)`, and does nothing until `setup` is called;
 - works with no options, and documents every option in its README;
 - binds a shortcut only when that is the point of the plugin, and accepts `key = false` to skip it;

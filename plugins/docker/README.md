@@ -5,6 +5,8 @@ Build and run Docker images, and run one or more compose files, from
 command palette (**Cmd+Shift+P**), type *docker*, and pick an action. Image commands run in a
 split below the focused pane, and compose commands in a split to its right.
 
+<img src="../../images/docker.png" width="330" alt="The Docker actions in the command palette">
+
 ## What it does
 
 - **Finds files near you.** It looks in the focused pane's directory and up to two levels below

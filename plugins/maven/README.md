@@ -4,6 +4,8 @@ Build Maven projects from [Rex](https://www.superlogical.com/rex) without leavin
 are working in. Press **Alt+Cmd+M**, pick a project, pick a goal, and the build runs in a split
 below the focused pane, with the JDK and Maven your project expects.
 
+<img src="../../images/maven.png" width="330" alt="The goal picker">
+
 ## What it does
 
 - **Finds projects near you.** It looks for `pom.xml` in the focused pane's directory and up to
