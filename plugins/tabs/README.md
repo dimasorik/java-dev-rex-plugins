@@ -4,6 +4,8 @@ Jump to any tab in any [Rex](https://www.superlogical.com/rex) session from the 
 own *Change Session…* picks a session, and Option+Cmd+] / [ step through tabs one at a time. This
 plugin lists every tab at once, so you can type part of its name and go straight there.
 
+<img src="../../images/tabs.png" width="330" alt="The tab picker">
+
 ## What it does
 
 - **Lists every tab** in every session on this Rex server, and on other servers Rex knows about

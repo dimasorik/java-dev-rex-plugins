@@ -14,9 +14,9 @@ entries through Rex's [Lua configuration](https://www.superlogical.com/rex/docs/
 | [docker](plugins/docker/README.md) | From the command palette: build, rebuild or run a Dockerfile, or run one or more compose files together (`up`, `down`, `logs`, …), near the focused pane. List every container on the machine and stop or remove the ones you choose. |
 | [tabs](plugins/tabs/README.md) | *Go to Tab…*: a command palette picker of every tab in every session, by title, session or folder. |
 
-| Maven goal picker | Docker in the command palette |
-|---|---|
-| <img src="images/maven.png" width="330" alt="Goal picker: full build and tests, build without tests, install, unit tests only"> | <img src="images/docker.png" width="330" alt="Command palette with the actions Compose, Show Containers, Build / Run Image and Containers"> |
+| Maven goal picker | Docker in the command palette | Go to Tab |
+|---|---|---|
+| <img src="images/maven.png" width="330" alt="Goal picker: full build and tests, build without tests, install, unit tests only"> | <img src="images/docker.png" width="330" alt="Command palette with the actions Compose, Show Containers, Build / Run Image and Containers"> | <img src="images/tabs.png" width="330" alt="Go to Tab picker listing tabs with their session, folder and number"> |
 
 ## Installation
 
