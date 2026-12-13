@@ -4,7 +4,7 @@ Jump to any tab in any [Rex](https://www.superlogical.com/rex) session from the 
 own *Change Session…* picks a session, and Option+Cmd+] / [ step through tabs one at a time. This
 plugin lists every tab at once, so you can type part of its name and go straight there.
 
-<img src="../../images/tabs.png" width="330" alt="The tab picker">
+![Type part of a tab name and jump to it, across all sessions](../../images/tabs-demo.gif)
 
 ## What it does
 
