@@ -10,9 +10,9 @@ plugin lists every tab at once, so you can type part of its name and go straight
 
 - **Lists every tab** in every session on this Rex server, and on other servers Rex knows about
   (`rex.servers()`).
-- **Shows what each tab is**: the title of its focused pane (for example `π - my-app`), and
-  below it the session name and the pane's folder (`work · ~/src/my-app`). You can
-  filter on any of them.
+- **Shows what each tab is**: the tab's name if you renamed it, otherwise the title of its
+  focused pane (for example `π - my-app`). Below it are the session name, the pane's folder, and
+  for a renamed tab the pane's title (`work · ~/src/my-app`). You can filter on any of them.
 - **Marks where you are.** The current tab shows *current*, the others their tab number.
 - **Switches** to the chosen tab with Rex's own `session.select`.
 

@@ -34,10 +34,14 @@ function M.collect(api, server, items, current)
       local args = { session_id = s.session_id, block_id = w.focused_block_id }
       local t = w.focused_block_id and api.block.call(TERM, "title", args)
       local p = w.focused_block_id and api.block.call(TERM, "pwd", args)
-      local title = (t and t.title and t.title ~= "" and t.title) or w.label or ("Tab " .. i)
+      local term = t and t.title ~= "" and t.title or nil
+      -- A tab the user renamed is found by that name; Rex labels the others "Window <id>".
+      local label = w.label and w.label ~= "" and not w.label:match("^Window %x+$") and w.label or nil
+      local title = label or term or ("Tab " .. i)
       local sub = (server and (server .. " · ") or "") .. (s.label or "session")
       local path = short_path(p and p.pwd)
       if path then sub = sub .. "  ·  " .. path end
+      if label and term then sub = sub .. "  ·  " .. term end
       items[#items + 1] = {
         id = s.session_id .. "|" .. w.window_id, title = title, subtitle = sub, icon = "terminal",
         detail = w.window_id == current and "current" or tostring(i),
