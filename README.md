@@ -16,6 +16,8 @@ entries through Rex's [Lua configuration](https://www.superlogical.com/rex/docs/
 
 ![Maven plugin: pick a project, pick a goal, the build runs in a split and the pane closes on success](images/maven-demo.gif)
 
+![Docker plugin: pick Compose from the command palette, choose a command, and docker compose runs in a split](images/docker-demo.gif)
+
 | Maven goal picker | Docker in the command palette | Go to Tab |
 |---|---|---|
 | <img src="images/maven.png" width="330" alt="Goal picker: full build and tests, build without tests, install, unit tests only"> | <img src="images/docker.png" width="330" alt="Command palette with the actions Compose, Show Containers, Build / Run Image and Containers"> | <img src="images/tabs.png" width="330" alt="Go to Tab picker listing tabs with their session, folder and number"> |

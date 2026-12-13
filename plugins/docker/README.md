@@ -5,7 +5,7 @@ Build and run Docker images, and run one or more compose files, from
 command palette (**Cmd+Shift+P**), type *docker*, and pick an action. Image commands run in a
 split below the focused pane, and compose commands in a split to its right.
 
-<img src="../../images/docker.png" width="330" alt="The Docker actions in the command palette">
+![Pick Compose from the command palette, choose a command, and docker compose runs in a split](../../images/docker-demo.gif)
 
 ## What it does
 
