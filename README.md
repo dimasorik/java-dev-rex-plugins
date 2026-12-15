@@ -143,6 +143,11 @@ Issues and pull requests are welcome. For a new plugin, follow the conventions a
 row to the [plugins table](#plugins). Keep plugins dependency-free and portable across macOS and
 Linux where Rex supports it.
 
+## Related
+
+- [pi-rex](https://github.com/dimasorik/pi-rex): pi extension that runs long commands in a Rex pane you can watch.
+- [pi-mermaid](https://github.com/dimasorik/pi-mermaid): pi extension that draws Mermaid diagrams in the transcript.
+
 ## License
 
 [MIT](LICENSE)
