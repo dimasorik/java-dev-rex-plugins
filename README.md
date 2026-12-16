@@ -152,6 +152,7 @@ Linux where Rex supports it.
 
 - [pi-rex](https://github.com/dimasorik/pi-rex): pi extension that runs long commands in a Rex pane you can watch.
 - [pi-mermaid](https://github.com/dimasorik/pi-mermaid): pi extension that draws Mermaid diagrams in the transcript.
+- [cc-rex](https://github.com/dimasorik/cc-rex): runs Claude Code's long commands in a Rex pane you can watch.
 
 ## License
 
