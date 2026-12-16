@@ -137,10 +137,15 @@ Every plugin in this repository:
 `rex keymap` shows which file and line bound each shortcut, and `rex config check` reports load
 errors with their location.
 
+Run the tests with `lua test/run.lua` (Lua 5.4) from the repository root. They use a fake `rex`
+global (`test/helper.lua`) and real temp folders, so they need no running Rex. CI runs them on every
+pull request.
+
 ## Contributing
 
 Issues and pull requests are welcome. For a new plugin, follow the conventions above and add a
-row to the [plugins table](#plugins). Keep plugins dependency-free and portable across macOS and
+row to the [plugins table](#plugins), with a `test/<plugin>_test.lua`. Changes go through pull
+requests; `main` only accepts them once CI passes. Keep plugins dependency-free and portable across macOS and
 Linux where Rex supports it.
 
 ## Related
