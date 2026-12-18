@@ -3,7 +3,7 @@ package.path = "test/?.lua;" .. package.path
 local H = require("helper")
 
 local failed, passed = 0, 0
-for _, file in ipairs{ "maven_test", "docker_test", "tabs_test" } do
+for _, file in ipairs{ "maven_test", "gradle_test", "docker_test", "tabs_test" } do
   local tests, names = require(file), {}
   for name in pairs(tests) do names[#names + 1] = name end
   table.sort(names)

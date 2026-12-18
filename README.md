@@ -11,6 +11,7 @@ entries through Rex's [Lua configuration](https://www.superlogical.com/rex/docs/
 | Plugin | What it does |
 |---|---|
 | [maven](plugins/maven/README.md) | Pick a Maven project near the focused pane and build it in a split, with the right `mvnw`, JDK and shell environment. Auto-closes on success. |
+| [gradle](plugins/gradle/README.md) | Run a Gradle task for the project of the focused pane in a split, with the right `gradlew` and JDK. Auto-closes on success. |
 | [docker](plugins/docker/README.md) | From the command palette: build, rebuild or run a Dockerfile, or run one or more compose files together (`up`, `down`, `logs`, …), near the focused pane. List every container on the machine and stop or remove the ones you choose. |
 | [tabs](plugins/tabs/README.md) | *Go to Tab…*: a command palette picker of every tab in every session, by title, session or folder. |
 
@@ -46,7 +47,7 @@ rex config reload
 amber install dimasorik/java-dev-rex-plugins
 ```
 
-This enables all three plugins. Use `opts` to configure one, or turn it off with `false`:
+This enables all four plugins. Use `opts` to configure one, or turn it off with `false`:
 
 ```lua
 { "dimasorik/java-dev-rex-plugins", opts = { maven = { key = "cmd+shift+b" }, docker = false } }
@@ -73,6 +74,7 @@ Rex's configuration is a Lua file that can `require` other files. Clone this rep
    package.path = PLUGINS .. "/?.lua;" .. PLUGINS .. "/?/init.lua;" .. package.path
 
    require("maven").setup()
+   require("gradle").setup()
    require("docker").setup()
    require("tabs").setup()
    ```
@@ -88,11 +90,12 @@ Rex doesn't watch the configuration for changes. Run `rex config reload` after e
 
 ### First steps
 
-Focus a pane in a Maven project and press **Alt+Cmd+M** to build it, or open the command palette
+Focus a pane in a Maven project and press **Alt+Cmd+M** to build it (**Alt+Cmd+G** for Gradle), or open the command palette
 (**Cmd+Shift+P**) and type *docker* or *tab*. The same actions work from a terminal:
 
 ```sh
 rex do mvn_build dir="$PWD" goal="clean verify"
+rex do gradle_run dir="$PWD" task="build"
 rex do docker_compose dir="$PWD" files=docker-compose.yml command="up -d"
 rex do docker_ps
 ```
