@@ -39,6 +39,9 @@ Reload with `rex config reload`. Check with `rex keymap | grep gradle_run`.
 | Command palette, *Gradle: Run Task…* | The same. |
 | `rex do gradle_run dir="$PWD" task="build"` | No pickers: for scripts and agents. Returns the new pane's `block_id`. |
 
+The task list includes **Run Spring Boot app** (`bootRun`): the app runs in the split until you
+press Ctrl+C there, then the pane waits for Return so you can read the log.
+
 ## Configuration
 
 ```lua

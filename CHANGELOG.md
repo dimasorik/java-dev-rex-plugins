@@ -3,6 +3,11 @@
 The top version here is the release: when it changes on `main` and the tests pass, CI creates the
 tag and GitHub release from its entry.
 
+## [Unreleased]
+
+- **Run Spring Boot app** in the Maven goal list (`spring-boot:run`) and the Gradle task list
+  (`bootRun`).
+
 ## [0.2.0] — 2026-12-18
 
 - **Gradle** plugin: Alt+Cmd+G or *Gradle: Run Task…* runs a task for the focused pane's project in

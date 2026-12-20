@@ -19,6 +19,7 @@ M.defaults = {
     { id = "clean verify -DskipTests",  title = "Build, skip tests",  icon = "package" },
     { id = "clean install -DskipTests", title = "Install to ~/.m2",   icon = "package" },
     { id = "test",                      title = "Unit tests only",    icon = "code" },
+    { id = "spring-boot:run",           title = "Run Spring Boot app", icon = "server" },
   },
   jdk          = "auto",               -- "auto" | "mise" | "asdf" | "sdkman" | "jenv" | "java_home" | list | false
   java_version = nil,                  -- for jdk = "java_home", e.g. "21"

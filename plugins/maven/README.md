@@ -53,6 +53,9 @@ Reload with `rex config reload`. Check with `rex keymap | grep mvn_build`.
 | `rex do mvn_build` | Same, from a terminal. |
 | `rex do mvn_build dir="$PWD" project=my-app goal="clean verify"` | No questions asked. |
 
+The goal list includes **Run Spring Boot app** (`spring-boot:run`): the app runs in the split until
+you press Ctrl+C there, then the pane waits for Return so you can read the log.
+
 The goal picker offers `clean verify`, `clean verify -DskipTests`, `clean install -DskipTests`
 and `test`. You can also type any goal and flags, for example `-pl my-module -am package`.
 

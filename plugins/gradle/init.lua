@@ -19,6 +19,7 @@ M.defaults = {
     { id = "build -x test",   title = "Build, skip tests", icon = "package" },
     { id = "test",            title = "Tests only",        icon = "code" },
     { id = "clean build",     title = "Clean build",       icon = "package" },
+    { id = "bootRun",         title = "Run Spring Boot app", icon = "server" },
   },
   jdk          = "auto",                -- same values as the Maven plugin
   java_version = nil,
