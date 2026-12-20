@@ -96,4 +96,11 @@ T["maven setup can skip the key and keep the pane open"] = function()
   H.eq(script:find("sleep", 1, true), nil, "no auto-close")
 end
 
+T["maven and gradle offer a Spring Boot run preset"] = function()
+  H.fake_rex(); H.fresh("maven", "gradle", "maven.pom", "maven.jdk")
+  local ids = function(list) local t = {}; for _, x in ipairs(list) do t[#t + 1] = x.id end; return table.concat(t, ",") end
+  H.has(ids(require("maven").defaults.goals), "spring-boot:run", "maven goal")
+  H.has(ids(require("gradle").defaults.tasks), "bootRun", "gradle task")
+end
+
 return T
