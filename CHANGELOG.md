@@ -3,7 +3,7 @@
 The top version here is the release: when it changes on `main` and the tests pass, CI creates the
 tag and GitHub release from its entry.
 
-## [Unreleased]
+## [0.3.0] — 2026-12-20
 
 - **Run Spring Boot app** in the Maven goal list (`spring-boot:run`) and the Gradle task list
   (`bootRun`).
