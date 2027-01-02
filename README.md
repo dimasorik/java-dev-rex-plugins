@@ -14,6 +14,7 @@ entries through Rex's [Lua configuration](https://www.superlogical.com/rex/docs/
 | [gradle](plugins/gradle/README.md) | Run a Gradle task for the project of the focused pane in a split, with the right `gradlew` and JDK. Auto-closes on success. |
 | [docker](plugins/docker/README.md) | From the command palette: build, rebuild or run a Dockerfile, or run one or more compose files together (`up`, `down`, `logs`, …), near the focused pane. List every container on the machine and stop or remove the ones you choose. |
 | [tabs](plugins/tabs/README.md) | *Go to Tab…*: a command palette picker of every tab in every session, by title, session or folder. |
+| [tests](plugins/tests/README.md) | Pick a failed Maven or Gradle test and open its file at the failing line, in your editor in a split. Java and Kotlin. |
 
 ![Maven plugin: pick a project, pick a goal, the build runs in a split and the pane closes on success](images/maven-demo.gif)
 
@@ -47,7 +48,7 @@ rex config reload
 amber install dimasorik/java-dev-rex-plugins
 ```
 
-This enables all four plugins. Use `opts` to configure one, or turn it off with `false`:
+This enables all five plugins. Use `opts` to configure one, or turn it off with `false`:
 
 ```lua
 { "dimasorik/java-dev-rex-plugins", opts = { maven = { key = "cmd+shift+b" }, docker = false } }
@@ -77,6 +78,7 @@ Rex's configuration is a Lua file that can `require` other files. Clone this rep
    require("gradle").setup()
    require("docker").setup()
    require("tabs").setup()
+   require("tests").setup()
    ```
 
 3. Check and load the configuration:
