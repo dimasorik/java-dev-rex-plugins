@@ -3,6 +3,13 @@
 The top version here is the release: when it changes on `main` and the tests pass, CI creates the
 tag and GitHub release from its entry.
 
+## [0.4.0] — 2027-01-02
+
+- **Go to failed test** (new `tests` plugin): Alt+Cmd+F or *Tests: Go to Failed Test…* lists the
+  failures in the Maven and Gradle test reports and opens the chosen test file at the failing line,
+  in `$EDITOR` in a split (or any editor you configure). Works for Java and Kotlin;
+  `rex do test_failures test=…` for scripts and agents.
+
 ## [0.3.0] — 2026-12-20
 
 - **Run Spring Boot app** in the Maven goal list (`spring-boot:run`) and the Gradle task list
